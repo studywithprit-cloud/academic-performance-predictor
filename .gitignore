@@ -25,3 +25,7 @@ coverage/
 target/
 .DS_Store
 Thumbs.db
+
+*.pkl
+*.joblib
+*.csv

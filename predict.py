@@ -32,8 +32,11 @@ def main():
     if not all(math.isfinite(value) for value in values):
         parser.error("Each input must be finite.")
 
+    if any(v < 0 or v > limit for v, limit in zip(values, [100, 168, 100, 24, math.inf])) or not values[-1].is_integer():
+        parser.error("Use percentages from 0 to 100, valid hours and a nonnegative whole test count.")
+
     features = pd.DataFrame([values], columns=FEATURES)
-    print(f"Estimated final score: {model.predict(features)[0]:.2f}")
+    print(f"Demo estimate (unbounded regression): {model.predict(features)[0]:.2f}")
 
 
 if __name__ == "__main__":

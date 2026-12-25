@@ -1,27 +1,20 @@
-# Academic Score Regression
+# Academic Performance Predictor
 
-Fit a linear regression model to a small education dataset and inspect how five numerical inputs contribute to a sample score estimate.
+A linear regression exercise with 240 synthetic examples generated from seed 42. The training script compares a linear model with a baseline that always predicts the training mean. Both use the same 60 held-out rows. Lower mean absolute error means fewer points of average absolute deviation.
 
-**Python · pandas · scikit-learn**
+## Try it
 
-## How it works
+Use Python 3.11 in an isolated environment. Run these commands from this folder.
 
-The training script loads a CSV, holds out a quarter of the rows and fits a model. `predict.py` imports the same feature order to keep training and prediction aligned.
-
-## Run locally
-
-Provide an authorized synthetic dataset at `data/student_data.csv` with columns `prev_score`, `study_hours`, `attendance`, `sleep_hours`, `mock_tests` and `final_score`. Use a virtual environment.
-
-```powershell
+~~~sh
 python -m pip install -r requirements.txt
 python model/train_model.py
 python predict.py
-```
+python -m unittest -v
+~~~
 
-## What to check
+Try 70, 10, 90, 8 and 3 at the prompts. Predictions can fall outside 0–100. The formula is invented and provides no evidence about actual student outcomes. Never use this demo for grading or admissions.
 
-Train once, rerun prediction and verify that the same model file is used. Both commands accept `--model` for an alternate path.
+## Optional data
 
-## Scope and limitations
-
-No student records are included. The exercise does not establish predictive accuracy for real students.
+Use --data with a local synthetic CSV containing prev_score, study_hours (weekly), attendance (percent), sleep_hours (daily), mock_tests and final_score. Use at least 12 complete numeric rows. Keep private records out of this repository. Only load model files you trained yourself.
